@@ -1,15 +1,16 @@
 services:
   mongo:
     image: mongo:8
-    # A replica set (even with one node) is required for transactions.
+  
     command: ['--replSet', 'rs0', '--bind_ip_all']
     ports:
-      # Only reachable from this computer, because there is no password.
+       
       - '127.0.0.1:27017:27017'
     volumes:
       - mongo-data:/data/db
     healthcheck:
-      # Initialises the replica set on first run, then reports healthy once writable.
+  Live 3D seat selection
+
       test:
         - CMD
         - mongosh

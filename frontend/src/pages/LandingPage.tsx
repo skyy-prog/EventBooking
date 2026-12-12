@@ -1,3 +1,4 @@
+ import '@fontsource-variable/mona-sans/wdth.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
@@ -88,6 +89,12 @@ function HeroTicketFallback({ event }: { event: Event }) {
 
 const headlineLines = ['Be there when', 'the lights go down'];
 
+// Display typeface for this page's headings (slightly widened Mona Sans).
+const displayFont = {
+  fontFamily: "'Mona Sans Variable', sans-serif",
+  fontStretch: '108%',
+};
+
 export function LandingPage() {
   const navigate = useNavigate();
   const reduceMotion = useReducedMotionSafe();
@@ -170,18 +177,22 @@ export function LandingPage() {
               initial={reduceMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35 }}
-              className="glass-panel mb-6 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold text-amber"
+              className="glass-panel mb-7 inline-flex items-center gap-2.5 rounded-full py-1.5 pr-4 pl-3.5 text-[13px] font-medium text-primary"
             >
-              <SparklesIcon className="size-3.5" aria-hidden />
+              <span aria-hidden className="size-1.5 rounded-full bg-amber shadow-[0_0_10px_2px_rgba(255,176,32,0.55)]" />
               Live 3D seat selection
             </motion.div>
 
             {/* Line-by-line animated headline */}
-            <h1 className="text-5xl leading-[0.95] font-extrabold tracking-tight text-balance sm:text-6xl lg:text-7xl">
+            <h1
+              style={displayFont}
+              className="text-[clamp(2.75rem,12.5vw,4rem)] leading-none tracking-[-0.045em] text-balance lg:text-[clamp(3rem,5.1vw,6rem)]"
+            >
               {headlineLines.map((line, i) => (
-                <span key={line} className="block overflow-hidden pb-1">
+                <span key={line} className="-mb-[0.14em] block overflow-hidden">
                   <motion.span
-                    className={`block ${i === 1 ? 'bg-linear-to-r from-primary via-violet-glow to-amber bg-clip-text text-transparent' : 'text-primary'}`}
+                    // Bottom padding keeps the descenders in "lights go" from being cut off.
+                    className={`block w-fit pr-[0.06em] pb-[0.18em] ${i === 1 ? 'bg-linear-to-r/oklch from-violet-glow to-amber bg-clip-text font-extrabold text-transparent' : 'font-medium text-primary'}`}
                     initial={reduceMotion ? false : { y: '105%', opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{
@@ -200,7 +211,7 @@ export function LandingPage() {
               initial={reduceMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.25 }}
-              className="mt-6 max-w-lg text-base leading-relaxed text-muted sm:text-lg"
+              className="mt-8 max-w-xl text-base leading-[1.7] tracking-[-0.005em] text-pretty text-muted sm:text-lg"
             >
               Step inside the venue in interactive 3D before you book. Preview your
               exact sightline, lock seats live, and walk in ready for the encore.
@@ -223,7 +234,7 @@ export function LandingPage() {
                     aria-label="Search events by name or venue"
                     placeholder="Search artist, venue, or category…"
                     autoComplete="off"
-                    className="w-full min-w-0 bg-transparent text-sm text-primary placeholder:text-disabled focus:outline-none sm:text-base"
+                    className="w-full min-w-0 bg-transparent text-sm font-medium tracking-[-0.01em] text-primary placeholder:font-normal placeholder:text-muted/70 focus:outline-none sm:text-base"
                   />
                 </label>
                 <MagneticWrap strength={0.2}>
@@ -262,7 +273,7 @@ export function LandingPage() {
                               {ev.venue}
                             </p>
                           </div>
-                          <span className="shrink-0 font-display text-sm font-bold text-amber">
+                          <span style={displayFont} className="shrink-0 text-sm font-semibold text-amber tabular-nums">
                             {formatPrice(ev.ticketPrice)}
                           </span>
                         </button>
@@ -277,7 +288,7 @@ export function LandingPage() {
               <div className="mt-6 flex flex-wrap items-center gap-4 text-sm">
                 <Link
                   to={`/events/${hero._id}/seats`}
-                  className="inline-flex items-center gap-2 font-semibold text-amber transition hover:gap-3"
+                  className="inline-flex items-center gap-2 text-[15px] font-semibold tracking-[-0.01em] text-amber transition hover:gap-3"
                 >
                   Explore {hero.name} in 3D <ArrowRight className="size-4" aria-hidden />
                 </Link>
@@ -314,10 +325,10 @@ export function LandingPage() {
         <section aria-labelledby="categories">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold tracking-widest text-amber uppercase">
+              <p className="text-sm font-medium text-amber">
                 Explore by mood
               </p>
-              <h2 id="categories" className="mt-1 text-3xl font-extrabold">
+              <h2 id="categories" style={displayFont} className="mt-1 text-3xl font-bold tracking-[-0.035em] sm:text-4xl">
                 Popular categories
               </h2>
             </div>
@@ -353,10 +364,10 @@ export function LandingPage() {
                       <Icon className="size-6" aria-hidden />
                     </motion.span>
                     <div>
-                      <p className="font-display text-lg font-bold text-primary">
+                      <p style={displayFont} className="text-lg font-semibold tracking-[-0.02em] text-primary">
                         {label}
                       </p>
-                      <p className="text-xs text-muted">{subtitle}</p>
+                      <p className="text-[13px] text-muted">{subtitle}</p>
                     </div>
                   </Link>
                 </TiltCard>
@@ -369,10 +380,10 @@ export function LandingPage() {
         {featured.data?.data.length ? (
           <section aria-labelledby="featured">
             <div className="mb-6">
-              <p className="text-xs font-semibold tracking-widest text-amber uppercase">
+              <p className="text-sm font-medium text-amber">
                 Headliners
               </p>
-              <h2 id="featured" className="mt-1 text-3xl font-extrabold">
+              <h2 id="featured" style={displayFont} className="mt-1 text-3xl font-bold tracking-[-0.035em] sm:text-4xl">
                 Featured events
               </h2>
             </div>
@@ -384,10 +395,10 @@ export function LandingPage() {
         <section aria-labelledby="upcoming">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold tracking-widest text-amber uppercase">
+              <p className="text-sm font-medium text-amber">
                 On the calendar
               </p>
-              <h2 id="upcoming" className="mt-1 text-3xl font-extrabold">
+              <h2 id="upcoming" style={displayFont} className="mt-1 text-3xl font-bold tracking-[-0.035em] sm:text-4xl">
                 Coming up next
               </h2>
             </div>
